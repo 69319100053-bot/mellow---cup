@@ -1,55 +1,86 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. จัดการเมนูมือถือ (Hamburger Menu Toggle)
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const header = document.getElementById('header');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
     const navMenu = document.getElementById('navMenu');
-    const navLinks = document.querySelectorAll('.nav-link, .nav-cta');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id], footer[id]');
 
-    if (mobileMenuBtn && navMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
+    const orderModal = document.getElementById('orderModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalSelectedText = document.getElementById('modalSelectedText');
+    const orderTriggers = document.querySelectorAll('.order-trigger');
+
+    // 1. เปิด-ปิดเมนูมือถือ (Hamburger Menu)
+    if (hamburgerBtn && navMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('is-open');
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
-        // ปิดเมนูอัตโนมัติเมื่อคลิกลิงก์บนมือถือ
-        navLinks.forEach(link => {
+        // ปิดเมนูอัตโนมัติเมื่อคลิกลิงก์หรือปุ่มในเมนูบนมือถือ
+        navMenu.querySelectorAll('a').forEach((link) => {
             link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
+                navMenu.classList.remove('is-open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }
 
-    // 2. เพิ่มเงาให้ Navbar เมื่อเลื่อนหน้าจอลง (Sticky Navbar Effect)
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            navbar.classList.add('scrolled');
+    // 2. เปลี่ยนเงา Header และไฮไลต์เมนูตาม Section ที่กำลังดูอยู่
+    const handleScroll = () => {
+        if (window.scrollY > 30) {
+            header.classList.add('is-scrolled');
         } else {
-            navbar.classList.remove('scrolled');
+            header.classList.remove('is-scrolled');
         }
-    });
 
-    // 3. ระบบเปิด Modal เมื่อคลิกปุ่ม "สั่งเมนูนี้" หรือ "รับสิทธิ์โปรโมชั่น"
-    const orderButtons = document.querySelectorAll('.order-btn');
-    const orderModal = document.getElementById('orderModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const selectedMenuText = document.getElementById('selectedMenuText');
+        let currentId = '';
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop - 120;
+            if (window.scrollY >= sectionTop) {
+                currentId = section.getAttribute('id');
+            }
+        });
 
-    orderButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const menuName = btn.getAttribute('data-menu') || 'เครื่องดื่ม MELLOW CUP';
-            selectedMenuText.textContent = `รายการที่เลือก: ${menuName}`;
-            orderModal.classList.add('active');
+        navLinks.forEach((link) => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentId}`) {
+                link.classList.add('active');
+            }
+        });
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    // 3. เปิดหน้าต่าง Modal เมื่อกดปุ่มสั่งเมนูหรือรับสิทธิ์โปรโมชั่น
+    orderTriggers.forEach((button) => {
+        button.addEventListener('click', () => {
+            const itemName = button.getAttribute('data-item') || 'เครื่องดื่ม MELLOW-CUP';
+            modalSelectedText.textContent = itemName;
+            orderModal.classList.add('is-open');
+            orderModal.setAttribute('aria-hidden', 'false');
         });
     });
 
-    // ปิด Modal เมื่อกดปุ่มกากบาท หรือคลิกพื้นที่ว่างด้านนอก
-    if (closeModalBtn && orderModal) {
-        closeModalBtn.addEventListener('click', () => {
-            orderModal.classList.remove('active');
+    // ปิดหน้าต่าง Modal
+    const hideModal = () => {
+        orderModal.classList.remove('is-open');
+        orderModal.setAttribute('aria-hidden', 'true');
+    };
+
+    if (closeModal && orderModal) {
+        closeModal.addEventListener('click', hideModal);
+
+        orderModal.addEventListener('click', (event) => {
+            if (event.target === orderModal) {
+                hideModal();
+            }
         });
 
-        orderModal.addEventListener('click', (e) => {
-            if (e.target === orderModal) {
-                orderModal.classList.remove('active');
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && orderModal.classList.contains('is-open')) {
+                hideModal();
             }
         });
     }

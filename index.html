@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MELLOW CUP - ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน</title>
-    <!-- ฟอนต์ภาษาไทยอ่านง่ายและดูอบอุ่นจาก Google Fonts -->
+    <title>MELLOW-CUP | ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,222 +11,242 @@
 </head>
 <body>
 
-    <!-- 1. แถบเมนูด้านบน (Sticky Navigation Bar) -->
-    <header class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#home" class="logo-link">
-                <img src="images/logo.png" alt="MELLOW CUP Logo" class="nav-logo">
-                <span class="brand-name">MELLOW CUP</span>
+    <!-- Header & Sticky Navigation -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#hero" class="brand">
+                <img src="images/logo.png" alt="MELLOW-CUP Logo" class="brand-logo">
+                <span class="brand-title">MELLOW-CUP</span>
             </a>
 
-            <!-- ปุ่ม Hamburger สำหรับมือถือ -->
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
             </button>
 
-            <nav class="nav-menu" id="navMenu">
+            <nav class="nav" id="navMenu">
                 <ul class="nav-list">
-                    <li><a href="#home" class="nav-link">หน้าแรก</a></li>
-                    <li><a href="#features" class="nav-link">จุดเด่น</a></li>
-                    <li><a href="#menu" class="nav-link">เมนูแนะนำ</a></li>
-                    <li><a href="#promotion" class="nav-link">โปรโมชั่น</a></li>
-                    <li><a href="#contact" class="nav-link">ติดต่อเรา</a></li>
+                    <li>
+                        <a href="#hero" class="nav-link">
+                            <img src="images/icon-home.png" alt="" class="nav-icon">
+                            <span>หน้าแรก</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#features" class="nav-link">
+                            <img src="images/icon-features.png" alt="" class="nav-icon">
+                            <span>จุดเด่น</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" class="nav-link">
+                            <img src="images/icon-products.png" alt="" class="nav-icon">
+                            <span>เมนูแนะนำ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#promotion" class="nav-link">
+                            <img src="images/icon-promotion.png" alt="" class="nav-icon">
+                            <span>โปรโมชั่น</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#footer" class="nav-link">
+                            <img src="images/icon-contact.png" alt="" class="nav-icon">
+                            <span>ติดต่อเรา</span>
+                        </a>
+                    </li>
                 </ul>
-                <a href="#contact" class="btn btn-primary nav-cta">สั่งเครื่องดื่ม</a>
+                <a href="#products" class="btn btn-caramel nav-btn">สั่งเครื่องดื่ม</a>
             </nav>
         </div>
     </header>
 
-    <!-- 2. ส่วนต้อนรับ (Hero Section) -->
-    <section id="home" class="hero-section">
-        <div class="hero-banner-wrapper">
-            <img src="images/banner.jpg" alt="MELLOW CUP ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน" class="hero-banner-img">
-            <!-- กล่องข้อความและปุ่มกดซ้อนทับหรือจัดวางให้คลิกไปดูเมนูได้ทันที -->
-            <div class="hero-overlay">
-                <div class="container hero-content">
-                    <span class="hero-badge">Good coffee, Good mood</span>
-                    <h1 class="hero-title">MELLOW CUP</h1>
-                    <p class="hero-subtitle">ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน บรรยากาศอบอุ่นและเป็นกันเอง</p>
-                    <a href="#menu" class="btn btn-primary btn-lg">ดูเมนูทั้งหมด &rarr;</a>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-media">
+            <img src="images/banner.jpg" alt="MELLOW-CUP ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน" class="hero-banner">
+        </div>
+        <div class="hero-bar">
+            <div class="container hero-bar-inner">
+                <div class="hero-text">
+                    <span class="hero-pill">ร้านกาแฟและเครื่องดื่ม • EST. 2024</span>
+                    <h1>เติมพลังดีๆ ในทุกวัน กับ MELLOW-CUP</h1>
+                    <p>กาแฟชงสด กลิ่นหอม รสชาติเข้าถึงง่าย บรรยากาศอบอุ่นและเป็นกันเอง เหมาะสำหรับช่วงพักผ่อนและการทำงาน</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-caramel btn-lg">ดูเมนูแนะนำ</a>
+                    <a href="#promotion" class="btn btn-outline-light btn-lg">รับโปรโมชั่น</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. จุดเด่นของร้าน (Why Mellow Cup) -->
-    <section id="features" class="features-section section-padding">
+    <!-- Features Section -->
+    <section id="features" class="features section-pad">
         <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">Why Mellow Cup</span>
-                <h2 class="section-title">พักใจไปกับกาแฟแก้วโปรด</h2>
-                <p class="section-desc">ใส่ใจในทุกขั้นตอน เพื่อรสชาติและความผ่อนคลายในทุกช่วงเวลาของคุณ</p>
+            <div class="section-head">
+                <img src="images/icon-features.png" alt="จุดเด่นของร้าน" class="section-head-icon">
+                <h2>ทำไมต้อง MELLOW-CUP</h2>
+                <p>ออกแบบมาเพื่อวัยเรียนและคนทำงานที่มองหากาแฟแก้วโปรดในบรรยากาศสบายๆ</p>
             </div>
 
             <div class="features-grid">
-                <!-- จุดเด่นที่ 1 -->
                 <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <img src="images/icon-01.png" alt="กาแฟชงสด กลิ่นหอม" class="feature-icon">
+                    <div class="feature-icon-wrap">
+                        <img src="images/icon-features.png" alt="กาแฟชงสด กลิ่นหอม">
                     </div>
                     <h3>กาแฟชงสด กลิ่นหอม</h3>
-                    <p>คัดสรรเมล็ดกาแฟคุณภาพ คั่วสดใหม่ หอมกรุ่นทุกแก้ว ชงด้วยความพิถีพิถันแก้วต่อแก้ว</p>
+                    <p>พิถีพิถันในการชงสดใหม่ทุกแก้ว ให้กลิ่นหอมกรุ่นและรสชาติกลมกล่อมเข้าถึงง่าย ดื่มได้ทุกวัน</p>
                 </div>
 
-                <!-- จุดเด่นที่ 2 -->
                 <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <img src="images/icon-02.png" alt="เมนูหลากหลาย" class="feature-icon">
+                    <div class="feature-icon-wrap">
+                        <img src="images/icon-products.png" alt="มีเมนูให้เลือกหลากหลาย">
                     </div>
-                    <h3>เมนูหลากหลาย</h3>
-                    <p>ครบครันทั้งกาแฟร้อน เย็น เมนูสดชื่น และเบเกอรี่อบใหม่ พร้อมเสิร์ฟความอร่อยคู่กัน</p>
+                    <h3>มีเมนูให้เลือกหลากหลาย</h3>
+                    <p>ครบครันทั้งกาแฟนมละมุน กาแฟผลไม้สดชื่น และเบเกอรี่อบหอม พร้อมตอบโจทย์ทุกสไตล์ความชอบ</p>
                 </div>
 
-                <!-- จุดเด่นที่ 3 -->
                 <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <img src="images/icon-04.png" alt="เหมาะกับการพักผ่อนและทำงาน" class="feature-icon">
+                    <div class="feature-icon-wrap">
+                        <img src="images/icon-home.png" alt="เหมาะกับช่วงพักและการทำงาน">
                     </div>
-                    <h3>เหมาะกับการพักผ่อนและทำงาน</h3>
-                    <p>บรรยากาศสบายๆ เป็นกันเอง พร้อมมุมนั่งพักผ่อนและนั่งทำงานอย่างลงตัว</p>
+                    <h3>เหมาะกับช่วงพักและการทำงาน</h3>
+                    <p>พื้นที่อบอุ่น เป็นกันเอง เติมความสดชื่นระหว่างเรียน พักเบรก หรือโฟกัสกับงานสำคัญได้เต็มที่</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. เมนูแนะนำ (Signature Menu Grid 3 คอลัมน์) -->
-    <section id="menu" class="menu-section section-padding bg-secondary">
+    <!-- Products Section -->
+    <section id="products" class="products section-pad section-alt">
         <div class="container">
-            <div class="section-header text-center">
-                <div class="title-with-icon">
-                    <img src="images/icon-03.png" alt="ไอคอนเครื่องดื่ม" class="header-inline-icon">
-                    <h2 class="section-title">เมนูแนะนำ (Signature Menu)</h2>
-                </div>
-                <p class="section-desc">เครื่องดื่มซิกเนเจอร์ยอดนิยมของทางร้าน ที่อยากให้คุณได้ลอง</p>
+            <div class="section-head">
+                <img src="images/icon-products.png" alt="เมนูแนะนำ" class="section-head-icon">
+                <h2>เมนูแนะนำประจำร้าน</h2>
+                <p>คัดสรรเมนูซิกเนเจอร์ยอดนิยมของวัยเรียนและคนทำงาน ราคาสบายกระเป๋า</p>
             </div>
 
-            <div class="menu-grid">
-                <!-- สินค้าที่ 1 -->
-                <article class="menu-card">
-                    <div class="menu-img-wrapper">
-                        <img src="images/product-01.jpg" alt="Iced Latte ลาเต้เย็น" class="menu-img">
-                        <span class="menu-tag">ขายดี</span>
+            <div class="products-grid">
+                <!-- Product 01 -->
+                <article class="product-card">
+                    <div class="product-thumb">
+                        <img src="images/product-01.jpg" alt="Iced latte ลาเต้เย็น 65 บาท">
                     </div>
-                    <div class="menu-body">
-                        <div class="menu-title-row">
-                            <h3>Iced Latte (ลาเต้เย็น)</h3>
-                            <span class="menu-price">65 บาท</span>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3>Iced latte (ลาเต้เย็น)</h3>
+                            <span class="price-tag">65 บาท</span>
                         </div>
-                        <p class="menu-desc">กาแฟเอสเพรสโซ่ช็อตเข้มข้น ผสมผสานกับนมสดเนื้อเนียนนุ่ม กลมกล่อมละมุนลิ้น</p>
-                        <button class="btn btn-outline order-btn" data-menu="Iced Latte (ลาเต้เย็น) - 65 บาท">สั่งเมนูนี้</button>
+                        <p>กาแฟเอสเพรสโซ่ชงสดผสานนมสดเนื้อเนียนนุ่ม กลมกล่อมละมุน ดื่มง่ายได้ทุกช่วงเวลา</p>
+                        <button type="button" class="btn btn-dark btn-full order-trigger" data-item="Iced latte (ลาเต้เย็น) - 65 บาท">
+                            สั่งเมนูนี้
+                        </button>
                     </div>
                 </article>
 
-                <!-- สินค้าที่ 2 -->
-                <article class="menu-card">
-                    <div class="menu-img-wrapper">
-                        <img src="images/product-02.jpg" alt="Orange Coffee อเมริกาโน่ส้ม" class="menu-img">
-                        <span class="menu-tag">แนะนำ</span>
+                <!-- Product 02 -->
+                <article class="product-card">
+                    <div class="product-thumb">
+                        <img src="images/product-02.jpg" alt="Orange Coffee อเมริกาโน่ส้ม 75 บาท">
                     </div>
-                    <div class="menu-body">
-                        <div class="menu-title-row">
+                    <div class="product-info">
+                        <div class="product-header">
                             <h3>Orange Coffee (อเมริกาโน่ส้ม)</h3>
-                            <span class="menu-price">75 บาท</span>
+                            <span class="price-tag">75 บาท</span>
                         </div>
-                        <p class="menu-desc">กาแฟอเมริกาโน่ผสมน้ำส้มสด รสชาติเปรี้ยวหวานลงตัว สดชื่นเหมาะกับทุกช่วงเวลา</p>
-                        <button class="btn btn-outline order-btn" data-menu="Orange Coffee (อเมริกาโน่ส้ม) - 75 บาท">สั่งเมนูนี้</button>
-                    </div>
-                </article>
-
-                <!-- สินค้าที่ 3 -->
-                <article class="menu-card">
-                    <div class="menu-img-wrapper">
-                        <img src="images/product-03.jpg" alt="Mellow Special Drink" class="menu-img">
-                        <span class="menu-tag">ซิกเนเจอร์</span>
-                    </div>
-                    <div class="menu-body">
-                        <div class="menu-title-row">
-                            <h3>Mellow Signature</h3>
-                            <span class="menu-price">75 บาท</span>
-                        </div>
-                        <p class="menu-desc">เมนูสูตรพิเศษประจำร้าน หอมหวานกำลังดี เติมความสดใสให้วันทำงานของคุณ</p>
-                        <button class="btn btn-outline order-btn" data-menu="Mellow Signature - 75 บาท">สั่งเมนูนี้</button>
+                        <p>กาแฟอเมริกาโน่ผสมน้ำส้มสด รสชาติเปรี้ยวหวานลงตัว สดชื่นเหมาะกับทุกช่วงเวลา</p>
+                        <button type="button" class="btn btn-dark btn-full order-trigger" data-item="Orange Coffee (อเมริกาโน่ส้ม) - 75 บาท">
+                            สั่งเมนูนี้
+                        </button>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- 5. โปรโมชั่นพิเศษ (Special Offer) -->
-    <section id="promotion" class="promo-section section-padding">
+    <!-- Promotion Section -->
+    <section id="promotion" class="promotion section-pad">
         <div class="container">
-            <div class="promo-card">
-                <div class="promo-image-box">
-                    <img src="images/promotion.jpg" alt="โปรโมชั่นพิเศษ ซื้อเครื่องดื่ม 1 แก้ว รับส่วนลดครัวซองต์ 15 บาท" class="promo-img">
+            <div class="promo-wrapper">
+                <div class="promo-media">
+                    <img src="images/promotion.png" alt="โปรโมชั่นพิเศษ ซื้อเครื่องดื่ม 1 แก้ว รับส่วนลดครัวซองต์ 15 บาท เมื่อซื้อคู่กัน">
                 </div>
-                <div class="promo-content">
-                    <span class="promo-badge">โปรโมชั่นพิเศษ!</span>
-                    <h2>ซื้อเครื่องดื่ม 1 แก้ว<br>รับส่วนลดครัวซองต์ <span class="highlight-text">15 บาท</span></h2>
-                    <p>เมื่อซื้อคู่กัน เพิ่มความอร่อยคู่กาแฟของคุณวันนี้! อิ่มอร่อยลงตัวทั้งมื้อเช้าและช่วงพักเบรก</p>
-                    <div class="promo-actions">
-                        <button class="btn btn-accent btn-lg order-btn" data-menu="โปรโมชั่นชุดเครื่องดื่ม + ครัวซองต์ (ส่วนลด 15 บาท)">รับสิทธิ์โปรโมชั่น / สั่งเลย</button>
-                    </div>
+                <div class="promo-details">
+                    <span class="promo-label">โปรโมชั่นพิเศษ</span>
+                    <h2>ซื้อเครื่องดื่ม 1 แก้ว<br>รับส่วนลดครัวซองต์ <span>15 บาท</span></h2>
+                    <p class="promo-condition">เมื่อซื้อคู่กัน • เพิ่มความอร่อยคู่กาแฟของคุณวันนี้!</p>
+                    <p class="promo-note">จับคู่ความสดชื่นจากเครื่องดื่มแก้วโปรดกับครัวซองต์อบใหม่หอมกรุ่น ในราคาสุดคุ้มสำหรับมื้อเช้าและช่วงพักเบรก</p>
+                    <button type="button" class="btn btn-caramel btn-lg order-trigger" data-item="โปรโมชั่นพิเศษ: ซื้อเครื่องดื่ม 1 แก้ว รับส่วนลดครัวซองต์ 15 บาท (เมื่อซื้อคู่กัน)">
+                        รับสิทธิ์โปรโมชั่น
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. ที่ตั้งและเวลาเปิด-ปิด (Contact & Footer) -->
-    <footer id="contact" class="footer-section">
+    <!-- Footer Section -->
+    <footer id="footer" class="footer">
         <div class="container">
             <div class="footer-grid">
-                <!-- ฝั่งซ้าย: โลโก้และสโลแกน -->
-                <div class="footer-brand">
-                    <img src="images/logo.png" alt="MELLOW CUP Logo" class="footer-logo">
-                    <h3>MELLOW CUP</h3>
-                    <p class="footer-slogan">"เครื่องดื่มอร่อย เบเกอรี่นุ่มละมุน บรรยากาศอบอุ่น"</p>
-                    <p class="footer-subtext">แวะมาเติมพลังดีๆ ในทุกวันได้ที่ร้านของเรา</p>
+                <div class="footer-col brand-col">
+                    <div class="footer-brand">
+                        <img src="images/logo.png" alt="MELLOW-CUP Logo" class="footer-logo">
+                        <div>
+                            <h3>MELLOW-CUP</h3>
+                            <span>COFFEE &amp; BEVERAGES • EST. 2024</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        ร้านกาแฟและเครื่องดื่ม เติมพลังดีๆ ในทุกวัน บรรยากาศอบอุ่นและเป็นกันเอง เหมาะกับช่วงพักและการทำงาน
+                    </p>
                 </div>
 
-                <!-- ฝั่งขวา: ข้อมูลติดต่อ แผนที่ เวลาเปิด-ปิด -->
-                <div class="footer-contact">
-                    <div class="contact-header">
-                        <img src="images/icon-05.png" alt="หมุดแผนที่และติดต่อ" class="contact-icon">
-                        <h3>แวะมาเติมพลังได้ที่ MELLOW CUP</h3>
-                    </div>
-
-                    <ul class="contact-info-list">
-                        <li><strong>เวลาเปิดบริการ:</strong> เปิดบริการทุกวัน 07:30 - 18:00 น.</li>
-                        <li><strong>ที่อยู่ร้าน:</strong> 123/4 ถนนกาแฟหอมกรุ่น แขวงอบอุ่น เขตสบายใจ กรุงเทพฯ 10110</li>
-                        <li><strong>โทรศัพท์:</strong> 089-123-4567</li>
-                        <li><strong>Line Official / Facebook:</strong> @mellowcup.cafe</li>
+                <div class="footer-col">
+                    <h4>เมนูลัด</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">หน้าแรก</a></li>
+                        <li><a href="#features">จุดเด่นของร้าน</a></li>
+                        <li><a href="#products">เมนูแนะนำ</a></li>
+                        <li><a href="#promotion">โปรโมชั่นพิเศษ</a></li>
                     </ul>
+                </div>
 
-                    <div class="footer-buttons">
-                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">เปิดแผนที่ Google Maps</a>
-                        <button class="btn btn-accent order-btn" data-menu="ทักแชทสั่งเครื่องดื่มล่วงหน้า">ทักแชทสั่งล่วงหน้า</button>
+                <div class="footer-col contact-col">
+                    <div class="footer-contact-head">
+                        <img src="images/icon-contact.png" alt="ติดต่อเรา" class="footer-contact-icon">
+                        <h4>ติดต่อร้าน &amp; สั่งเครื่องดื่ม</h4>
+                    </div>
+                    <p>เปิดบริการทุกวัน: 07:30 – 18:30 น.</p>
+                    <p>พิกัด: ย่านมหาวิทยาลัยและอาคารสำนักงาน</p>
+                    <p>โทร: 089-000-0000 | Line: @mellowcup</p>
+                    <div class="footer-cta-group">
+                        <button type="button" class="btn btn-caramel order-trigger" data-item="สั่งเครื่องดื่มล่วงหน้ากับ MELLOW-CUP">
+                            สั่งล่วงหน้า / สอบถาม
+                        </button>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 MELLOW CUP Coffee &amp; Beverages. All Rights Reserved.</p>
+                <p>&copy; 2026 MELLOW-CUP. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- หน้าต่าง Modal แจ้งเตือนเมื่อกดปุ่มสั่งเมนู/รับสิทธิ์โปรโมชั่น -->
-    <div class="modal-backdrop" id="orderModal">
-        <div class="modal-box">
-            <button class="modal-close" id="closeModalBtn" aria-label="ปิดหน้าต่าง">&times;</button>
-            <img src="images/logo.png" alt="MELLOW CUP" class="modal-logo">
-            <h3>สั่งออเดอร์กับ MELLOW CUP</h3>
-            <p class="modal-selected-item" id="selectedMenuText">รายการที่เลือก: -</p>
-            <p class="modal-desc">เลือกช่องทางที่สะดวกเพื่อสั่งเครื่องดื่มล่วงหน้าหรือรับสิทธิ์โปรโมชั่นได้ทันที</p>
-            <div class="modal-actions">
-                <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block">สั่งผ่าน Line Official (@mellowcup)</a>
-                <a href="tel:0891234567" class="btn btn-outline btn-block">โทรสั่งที่ร้าน (089-123-4567)</a>
+    <!-- Order & Promotion Modal -->
+    <div class="modal" id="orderModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="closeModal" aria-label="ปิดหน้าต่าง">&times;</button>
+            <img src="images/logo.png" alt="MELLOW-CUP" class="modal-logo">
+            <h3 id="modalTitle">สั่งเครื่องดื่ม / รับสิทธิ์โปรโมชั่น</h3>
+            <div class="modal-selection" id="modalSelectedText">-</div>
+            <p class="modal-hint">เลือกช่องทางที่สะดวกเพื่อแจ้งรายการกับบาริสต้าได้ทันที</p>
+            <div class="modal-buttons">
+                <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="btn btn-caramel btn-full">ทักแชทผ่าน Line Official</a>
+                <a href="tel:0890000000" class="btn btn-outline-dark btn-full">โทรสั่งที่ร้าน (089-000-0000)</a>
             </div>
         </div>
     </div>
