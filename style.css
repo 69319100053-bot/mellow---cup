@@ -1,0 +1,794 @@
+/* =========================================
+   1. ชุดโค้ดสี (Color Palette) และตัวแปรหลัก
+   ========================================= */
+:root {
+    --bg-primary: #FAF2E1;      /* Warm Cream / Ivory */
+    --bg-secondary: #F2E4CE;    /* Soft Latte / Beige */
+    --text-primary: #3B2314;    /* Dark Espresso */
+    --text-secondary: #6E5544;  /* Muted Mocha */
+    --btn-primary: #C68642;     /* Caramel Roast */
+    --btn-hover: #A66829;       /* Toasted Almond */
+    --btn-green: #2A4430;       /* Forest Matcha (สำหรับปุ่มเน้นพิเศษ) */
+    --btn-green-hover: #1E3323;
+    --white: #FFFFFF;
+    --shadow-soft: 0 10px 25px rgba(59, 35, 20, 0.08);
+    --shadow-hover: 0 15px 35px rgba(59, 35, 20, 0.15);
+    --radius-card: 20px;
+    --radius-pill: 999px;
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   2. การตั้งค่าพื้นฐาน (Reset & Typography)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-name, .hero-badge, .section-tag {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-secondary {
+    background-color: var(--bg-secondary);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =========================================
+   3. ปุ่มกด (Buttons & Hover Effects)
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 26px;
+    border-radius: var(--radius-pill);
+    font-family: 'Prompt', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.btn-lg {
+    padding: 14px 34px;
+    font-size: 1.05rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(198, 134, 66, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(166, 104, 41, 0.4);
+}
+
+.btn-accent {
+    background-color: var(--btn-green);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(42, 68, 48, 0.25);
+}
+
+.btn-accent:hover {
+    background-color: var(--btn-green-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--btn-primary);
+    color: var(--text-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--btn-primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   4. แถบเมนูด้านบน (Sticky Navbar)
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(250, 242, 225, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(59, 35, 20, 0.08);
+    padding: 12px 0;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 20px rgba(59, 35, 20, 0.08);
+    padding: 8px 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand-name {
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-primary);
+    position: relative;
+    padding: 4px 0;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--btn-primary);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--btn-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Hamburger Menu (ซ่อนบนจอใหญ่) */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   5. ส่วนต้อนรับ (Hero Section)
+   ========================================= */
+.hero-section {
+    position: relative;
+    width: 100%;
+    background-color: var(--text-primary);
+}
+
+.hero-banner-wrapper {
+    position: relative;
+    width: 100%;
+    max-height: 560px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    display: block;
+}
+
+/* แถบปุ่มและข้อความเสริมด้านล่างแบนเนอร์เพื่อให้คลิกสะดวกและอ่านชัดทุกขนาดจอ */
+.hero-overlay {
+    background: linear-gradient(to top, rgba(59, 35, 20, 0.92), rgba(59, 35, 20, 0.65));
+    color: var(--bg-primary);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hero-badge {
+    font-family: 'Itim', cursive;
+    background-color: var(--btn-primary);
+    color: var(--white);
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.hero-title {
+    font-size: 1.8rem;
+    color: var(--bg-primary);
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.hero-subtitle {
+    color: var(--bg-secondary);
+    font-size: 1rem;
+    width: 100%;
+    max-width: 680px;
+}
+
+/* =========================================
+   6. หัวข้อ Section ทั่วไป
+   ========================================= */
+.section-header {
+    margin-bottom: 48px;
+}
+
+.section-tag {
+    font-family: 'Itim', cursive;
+    color: var(--btn-primary);
+    font-size: 1.15rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.title-with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.header-inline-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* =========================================
+   7. จุดเด่นของร้าน (Features Grid)
+   ========================================= */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.feature-card {
+    background-color: var(--white);
+    padding: 36px 28px;
+    border-radius: var(--radius-card);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(59, 35, 20, 0.06);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon-box {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    background-color: var(--bg-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.feature-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   8. เมนูแนะนำ (Signature Menu Grid)
+   ========================================= */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.menu-card {
+    background-color: var(--white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-hover);
+}
+
+.menu-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+}
+
+.menu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .menu-img {
+    transform: scale(1.06);
+}
+
+.menu-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: var(--btn-primary);
+    color: var(--white);
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.menu-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.menu-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.menu-title-row h3 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+}
+
+.menu-price {
+    font-weight: 700;
+    color: var(--btn-primary);
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.menu-desc {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.menu-body .btn {
+    width: 100%;
+}
+
+/* =========================================
+   9. โปรโมชั่นพิเศษ (Special Offer)
+   ========================================= */
+.promo-card {
+    background-color: var(--bg-secondary);
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid rgba(198, 134, 66, 0.25);
+}
+
+.promo-image-box {
+    width: 100%;
+    height: 100%;
+}
+
+.promo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.promo-content {
+    padding: 44px;
+}
+
+.promo-badge {
+    display: inline-block;
+    background-color: var(--btn-primary);
+    color: var(--white);
+    padding: 6px 18px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.promo-content h2 {
+    font-size: 1.9rem;
+    margin-bottom: 14px;
+    color: var(--text-primary);
+}
+
+.highlight-text {
+    color: var(--btn-hover);
+    font-size: 2.3rem;
+}
+
+.promo-content p {
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+    font-size: 1.02rem;
+}
+
+/* =========================================
+   10. ส่วนท้ายเว็บไซต์ (Footer & Contact)
+   ========================================= */
+.footer-section {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 70px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(250, 242, 225, 0.15);
+}
+
+.footer-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    background-color: var(--bg-primary);
+    padding: 4px;
+}
+
+.footer-brand h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.footer-slogan {
+    font-family: 'Itim', cursive;
+    font-size: 1.2rem;
+    color: var(--btn-primary);
+    margin-bottom: 8px;
+}
+
+.footer-subtext {
+    color: var(--bg-secondary);
+    opacity: 0.85;
+}
+
+.contact-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    background-color: var(--bg-primary);
+    border-radius: 50%;
+    padding: 6px;
+    object-fit: contain;
+}
+
+.contact-header h3 {
+    font-size: 1.4rem;
+}
+
+.contact-info-list {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.contact-info-list li {
+    margin-bottom: 10px;
+    color: var(--bg-secondary);
+}
+
+.contact-info-list strong {
+    color: var(--white);
+}
+
+.footer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.footer-bottom {
+    padding-top: 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--bg-secondary);
+    opacity: 0.75;
+}
+
+/* =========================================
+   11. Modal หน้าต่างสั่งออเดอร์
+   ========================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(59, 35, 20, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-backdrop.active {
+    display: flex;
+}
+
+.modal-box {
+    background-color: var(--bg-primary);
+    max-width: 440px;
+    width: 100%;
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.modal-logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+}
+
+.modal-selected-item {
+    background-color: var(--bg-secondary);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--btn-hover);
+    margin: 14px 0;
+}
+
+.modal-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =========================================
+   12. Responsive Design (แท็บเล็ตและมือถือ)
+   ========================================= */
+@media (max-width: 992px) {
+    .features-grid,
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-card {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-content {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        padding: 24px;
+        gap: 20px;
+        border-bottom: 1px solid rgba(59, 35, 20, 0.1);
+        box-shadow: 0 10px 25px rgba(59, 35, 20, 0.1);
+        display: none;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .hero-overlay {
+        position: static;
+        background: var(--text-primary);
+    }
+
+    .hero-title {
+        display: block;
+        margin-left: 0;
+        margin-top: 6px;
+    }
+
+    .features-grid,
+    .menu-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-padding {
+        padding: 56px 0;
+    }
+
+    .section-title {
+        font-size: 1.65rem;
+    }
+}
